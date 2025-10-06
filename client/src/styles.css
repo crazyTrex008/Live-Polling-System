@@ -1,0 +1,154 @@
+:root{
+  --brand:#6558f5;
+  --brand-600:#4b40e3;
+  --bg:#f4f4f8;
+  --ink:#1b1c21;
+  --muted:#6f7380;
+  --panel:#ffffff;
+  --border:#e6e7ef;
+  --bar:#f1f2f6;
+  --danger:#ff5c7a;
+  --ok:#2bb673;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.container{max-width:1020px;margin:0 auto;padding:36px 28px}
+.center{min-height:80vh;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px}
+.grid{display:grid;gap:16px}
+
+/* Card */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 36px rgba(16,17,20,.08);padding:22px}
+
+/* Buttons (base) */
+.btn{
+  appearance:none;
+  border:none;
+  border-radius:999px;
+  background:var(--brand);
+  color:#fff;
+  font-weight:700;
+  padding:13px 26px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:.2s ease-in-out;
+}
+.btn:hover{background:var(--brand-600)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border)}
+.btn.lg{font-size:16px}
+.btn.pill{border-radius:28px}
+
+/* Ask Question + View Poll history — both purple gradient */
+.btn.ask,
+.btn.history{
+  background:linear-gradient(135deg,#7a70ff,#5a54f1);
+  box-shadow:0 8px 20px rgba(101,88,245,.35);
+}
+.btn.ask:hover,
+.btn.history:hover{
+  background:linear-gradient(135deg,#6a61ff,#4b40e3);
+}
+.btn.history svg{
+  width:18px;
+  height:18px;
+  display:inline-block;
+  flex-shrink:0;
+  stroke:currentColor;
+}
+
+/* Close poll button */
+.btn.close{
+  background:#f1f2f7;
+  color:var(--ink);
+  padding:10px 20px;
+}
+.btn.close:hover{
+  background:#e1e2e7;
+}
+
+/* Inputs */
+input,textarea,select{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#fbfbfe;
+  color:var(--ink);
+  font-size:14px;
+  outline:none;
+}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;background:#eef0ff;color:#4a4fe0;border:1px solid #d9dbff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
+
+/* ——— Student Question Card ——— */
+.qwrap{max-width:820px;margin:24px auto}
+.qhead{background:linear-gradient(180deg,#595c62,#3f4247);color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;border:1px solid #34373c}
+.timer{color:#e34c2f;font-weight:800}
+
+.options{display:grid;gap:12px;margin-top:12px}
+.optionBox{
+  display:flex;align-items:center;gap:12px;
+  border:2px solid #e7e3ff;background:#fafaff;
+  border-radius:10px;padding:12px 14px;position:relative;
+  color:var(--ink);
+}
+.optionBox .num{
+  height:28px;width:28px;border-radius:999px;display:grid;place-items:center;
+  font-weight:800;background:#eae9ff;color:#4c44e6;border:1px solid #d7d5ff
+}
+
+/* Selected state = crisp, not faded */
+.optionBox.selected{
+  border-color:#7a70ff;background:#ffffff;
+  color:var(--ink);
+}
+
+/* Radio dot */
+.optionRadio{appearance:none;height:16px;width:16px;border:2px solid #bfc3ff;border-radius:50%;display:inline-block}
+.optionBox.selected .optionRadio{border-color:#6f66ff;background:#6f66ff}
+
+/* Only after submit we dim the whole row */
+.optionBox.disabled{opacity:.58}
+
+/* Percentage (after submit) */
+.optionBox .pct{position:absolute;right:12px;font-weight:700;color:#3a3d45}
+
+/* Result bars (teacher & student-after-submit) */
+.results{display:grid;gap:12px;margin-top:16px}
+.result-row .meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.bar{height:12px;border:1px solid var(--border);background:#f2f3f7;border-radius:999px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--brand)}
+
+/* Chat */
+.chat{position:fixed;right:24px;bottom:24px;width:360px;max-height:60vh;display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 12px 36px rgba(16,17,20,.12)}
+.chat header{padding:12px 14px;border-bottom:1px solid var(--border);font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.chat .tabs{display:flex;gap:18px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px}
+.chat .messages{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.bubble{max-width:86%;padding:10px 12px;border-radius:12px;background:#181a22;color:#fff}
+.me{align-self:flex-end;background:#6b60ff}
+.participants{padding:12px;display:grid;gap:8px}
+.kick{color:#ff4d6d;cursor:pointer;font-weight:700}
+
+/* Floating chat button */
+.fab{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  height:50px;
+  width:50px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--brand);
+  color:#fff;
+  border:none;
+  box-shadow:0 10px 28px rgba(101,88,245,.35);
+  cursor:pointer;
+}
+.fab:hover{background:var(--brand-600)}
